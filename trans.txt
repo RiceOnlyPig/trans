@@ -39,4 +39,8 @@ ps -ef | grep "VLLM"| grep -v grep | awk '{print $2}' | xargs -t -i kill -9 {}
 
 
 https://github.com/Inferact/zero-mismatch-rl/tree/main/skill/guides/debugging-mismatch
+https://github.com/vllm-project/vllm-ascend/pull/19328
 https://gitcode.com/cann/cannbot-skills
+
+torch.use_deterministic_algorithms(True, warn_only=True)改成torch_npu.npu.set_dererministic_level(3)
+
