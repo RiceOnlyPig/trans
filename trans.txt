@@ -45,3 +45,5 @@ https://gitcode.com/cann/cannbot-skills
 torch.use_deterministic_algorithms(True, warn_only=True)改成torch_npu.npu.set_dererministic_level(3)
 
 https://github.com/vllm-project/vllm-ascend/pull/19328
+
+https://github.com/verl-project/verl/actions/runs/46410786260
