@@ -52,3 +52,22 @@ https://github.com/Inferact/zero-mismatch-rl/tree/main/skill/guides/debugging-mi
 https://gitcode.com/cann/cannbot-skills
 
 https://github.com/RiceOnlyPig/verl/actions/runs/47916487711
+
+DSV4_OUTPUT_WIRE_FAILURE {"stage": "receiver_decode", "evidence": "/mnt/share/c00880099/dsv4-vision-open/new-env-master-pr191-pr187/experiments/full256-four-node-v1-fixed512-eos-seqs32-budget4096-20261211-248/wire-failure-2533338-2598186358309270", "error": "Expected `str`, got `int` - at `key` in `$[2].prefix_cache_stats`"}
+ERROR 12-11 03:23:12 [async_llm.py:843] AsyncLLM output_handler failed.
+ERROR 12-11 03:23:12 [async_llm.py:843] Traceback (most recent call last):
+ERROR 12-11 03:23:12 [async_llm.py:843]   File "/workspace/dsv4-critical-patches-20261210-192/vllm/vllm/v1/engine/async_llm.py", line 789, in output_handler
+ERROR 12-11 03:23:12 [async_llm.py:843]     outputs = await engine_core.get_output_async()
+ERROR 12-11 03:23:12 [async_llm.py:843]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-11 03:23:12 [async_llm.py:843]   File "/workspace/dsv4-critical-patches-20261210-192/vllm/vllm/v1/engine/core_client.py", line 1175, in get_output_async
+ERROR 12-11 03:23:12 [async_llm.py:843]     raise self._format_exception(outputs) from None
+ERROR 12-11 03:23:12 [async_llm.py:843]   File "/workspace/dsv4-critical-patches-20261210-192/vllm/vllm/v1/engine/core_client.py", line 1116, in process_outputs_socket
+ERROR 12-11 03:23:12 [async_llm.py:843]     outputs: EngineCoreOutputs = __import__("wire_forensics114").decode_outputs(decoder, frames)
+ERROR 12-11 03:23:12 [async_llm.py:843]                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-11 03:23:12 [async_llm.py:843]   File "/mnt/share/c00880099/dsv4-vision-open/new-env-master-pr191-pr187/experiments/full256-four-node-v1-fixed512-eos-seqs32-budget4096-20261211-248/wire_forensics114.py", line 39, in decode_outputs
+ERROR 12-11 03:23:12 [async_llm.py:843]     return decoder.decode(frames)
+ERROR 12-11 03:23:12 [async_llm.py:843]            ^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-11 03:23:12 [async_llm.py:843]   File "/workspace/dsv4-critical-patches-20261210-192/vllm/vllm/v1/serial_utils.py", line 346, in decode
+ERROR 12-11 03:23:12 [async_llm.py:843]     return self.decoder.decode(bufs[0])
+ERROR 12-11 03:23:12 [async_llm.py:843]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR 12-11 03:23:12 [async_llm.py:843] msgspec.ValidationError: Expected `str`, got `int` - at `key` in `$[2].prefix_cache_stats`
