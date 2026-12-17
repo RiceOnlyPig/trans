@@ -71,3 +71,6 @@ ERROR 12-11 03:23:12 [async_llm.py:843]   File "/workspace/dsv4-critical-patches
 ERROR 12-11 03:23:12 [async_llm.py:843]     return self.decoder.decode(bufs[0])
 ERROR 12-11 03:23:12 [async_llm.py:843]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ERROR 12-11 03:23:12 [async_llm.py:843] msgspec.ValidationError: Expected `str`, got `int` - at `key` in `$[2].prefix_cache_stats`
+
+[BugFix][Attention] Support direct reload for BF16 DeepSeek-V4-Flash on Ascend- #23650
+https://github.com/vllm-project/vllm-ascend/pull/23650/c=
